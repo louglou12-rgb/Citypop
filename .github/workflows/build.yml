@@ -1,0 +1,13 @@
+name: Compilar CityPop
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -A x64
+      - run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CityPop-VST3
+          path: build/CityPop_artefacts/Release/VST3
